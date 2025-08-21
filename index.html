@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pembe Aşk Sitesi – slm</title>
+  <!-- Güzel fontlar -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-1:#ff8bc2;
+      --pink-2:#ffb3d6;
+      --pink-3:#ffd6ea;
+      --ink:#291824;
+      --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% 10%, var(--pink-3) 0%, var(--white) 40%) ,
+                  linear-gradient(160deg, var(--pink-1), var(--pink-2));
+      background-blend-mode: screen, normal;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }/* Pembe embed (kart) */
+.embed{
+  width:min(92vw,780px);
+  padding:48px 40px;
+  border-radius:28px;
+  background:rgba(255,255,255,.55);
+  box-shadow:0 20px 60px rgba(255, 102, 170, .35);
+  border:1px solid rgba(255, 120, 180, .45);
+  backdrop-filter: blur(10px) saturate(120%);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.glow{
+  position:absolute; inset:-40% -20% auto auto; width:520px; height:520px;
+  background: radial-gradient(circle at 30% 30%, #fff0 35%, rgba(255, 182, 210,.55) 36%, rgba(255, 140, 200,.4) 70%, #fff0 72%);
+  filter: blur(12px); opacity:.7; pointer-events:none; z-index:-1;
+}
+
+h1{
+  margin:0;
+  font-family:"Great Vibes", cursive;
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1.2;
+  letter-spacing:.5px;
+  text-align:center;
+  color:#e4288f;
+  text-shadow: 0 8px 24px rgba(228, 40, 143, .25);
+  white-space:pre-line;
+}
+
+p.tagline{
+  margin:10px 0 0; text-align:center; font-weight:600; letter-spacing:.6px;
+}
+
+.divider{
+  height:1px; width:100%; background:linear-gradient(to right, #fff0, #ff9aca, #fff0);
+  margin:26px 0 18px;
+}
+
+.chip{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px;
+  background:linear-gradient(to bottom right, #fff, #ffe6f4);
+  border:1px solid #ffd1e8; box-shadow: 0 6px 20px rgba(255, 150, 200, .25);
+  font-weight:700; font-size:14px; text-transform:uppercase;
+}
+
+.pulse{ animation:pulse 2.2s infinite ease-in-out; }
+@keyframes pulse{ 0%,100%{ transform:scale(1)} 50%{ transform:scale(1.06)} }
+
+/* Yüzen kalpler */
+.heart{ position:fixed; left:0; top:0; font-size:18px; pointer-events:none; opacity:0; transform: translate(-50%, -50%) scale(.6);}
+@keyframes floatUp{
+  0%{ transform:translate(var(--x), var(--y)) scale(.6); opacity:.0;}
+  10%{opacity:.9}
+  100%{ transform:translate(calc(var(--x) + var(--dx)), calc(var(--y) - 140px)) scale(1.2); opacity:0;}
+}
+
+footer{ margin-top:18px; text-align:center; font-size:12px; opacity:.7}
+a{ color:#c5167a; text-decoration:none }
+a:hover{ text-decoration:underline }
+
+/* Mobil küçük ekranlar için ufak dokunuşlar */
+@media (max-width:420px){
+  .embed{ padding:36px 22px; border-radius:22px; }
+  .chip{ font-size:12px; padding:8px 12px }
+}
+
+  </style>
+</head>
+<body>
+  <div class="embed" id="card">
+    <div class="glow" aria-hidden="true"></div>
+    <div style="display:flex; justify-content:center; margin-bottom:10px">
+      <span class="chip pulse">❤ aşk modu</span>
+    </div>
+    <h1>
+      gerçek sevginin bir nedeni yoktur
+O kişiyi olduğu kisi icin seversin
+Seni sevmemin tek gercek nedeni
+Melikem olman
+    </h1>
+    <div class="divider"></div>
+    <p class="tagline">Rastgele yerlere dokun :) 💞</p>
+  </div>  <footer>
+    <span>Designed by @ardkayaew for melikem</span>
+  </footer>  <script>
+    // Yumuşak giriş animasyonu
+    const card = document.getElementById('card');
+    card.animate([
+      { transform:'translateY(14px)', opacity:0 },
+      { transform:'translateY(0px)', opacity:1 }
+    ], { duration:700, easing:'cubic-bezier(.2,.9,.2,1)', fill:'both' });
+
+    // Arkaplanda yüzen kalpler
+    const hearts = ['❤','💖','💗','💓','💞','💘'];
+
+    function spawnHeart(x, y){
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      el.style.setProperty('--x', x + 'px');
+      el.style.setProperty('--y', y + 'px');
+      const dx = (Math.random() * 80 - 40).toFixed(0) + 'px';
+      el.style.setProperty('--dx', dx);
+      el.style.animation = 'floatUp ' + (1200 + Math.random()*1200) + 'ms ease-out forwards';
+      document.body.appendChild(el);
+      requestAnimationFrame(() => el.style.opacity = 1);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    // Periyodik kalp yağmuru
+    setInterval(() => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const x = Math.random() * w;
+      const y = h - 40 - Math.random() * 60; // alttan yukarıya
+      spawnHeart(x, y);
+    }, 550);
+
+    // Dokunma/tıklama ile kalp patlaması
+    const burst = (e) => {
+      const x = e.clientX || (e.touches && e.touches[0].clientX);
+      const y = e.clientY || (e.touches && e.touches[0].clientY);
+      for(let i=0;i<8;i++){
+        setTimeout(()=>spawnHeart(x + (Math.random()*40-20), y + (Math.random()*40-20)), i*40);
+      }
+    };
+    window.addEventListener('pointerdown', burst);
+    window.addEventListener('touchstart', burst, {passive:true});
+
+    // Renk yoğunluğunu kalp atışı gibi titreştir
+    let t = 0;
+    setInterval(()=>{
+      t += 0.05;
+      const p = 0.5 + Math.sin(t)*0.5; // 0..1
+      document.body.style.background = `radial-gradient(1200px 800px at 20% 10%, rgba(255,214,234,${0.6+p*0.2}) 0%, #fff 40%), linear-gradient(160deg, ${shade('--pink-1', p)}, ${shade('--pink-2', 1-p)})`;
+    }, 120);
+
+    function shade(varName, amt){
+      // Küçük bir tonlama: HSL aralığında hafif oynama
+      const map = { '--pink-1':'#ff8bc2', '--pink-2':'#ffb3d6' };
+      const hex = map[varName] || '#ff8bc2';
+      const {h,s,l} = hexToHsl(hex);
+      const nl = Math.min(95, Math.max(35, l + (amt-0.5)*10));
+      return `hsl(${h} ${s}% ${nl}%)`;
+    }
+
+    function hexToHsl(hex){
+      const r = parseInt(hex.slice(1,3),16)/255;
+      const g = parseInt(hex.slice(3,5),16)/255;
+      const b = parseInt(hex.slice(5,7),16)/255;
+      const max=Math.max(r,g,b), min=Math.min(r,g,b);
+      let h,s,l=(max+min)/2;
+      if(max===min){ h=s=0; }
+      else{
+        const d = max-min;
+        s = l>0.5 ? d/(2-max-min) : d/(max+min);
+        switch(max){
+          case r: h=(g-b)/d + (g<b?6:0); break;
+          case g: h=(b-r)/d + 2; break;
+          case b: h=(r-g)/d + 4; break;
+        }
+        h = Math.round(h*60);
+        s = Math.round(s*100);
+        l = Math.round(l*100);
+      }
+      return {h,s,l};
+    }
+  </script></body>
+</html>
